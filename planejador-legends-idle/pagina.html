@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
+<meta name="description" content="Compara builds do Legends Idle com os itens que você tem.">
+<title>Planejador para Legends Idle</title>
+<link rel="icon" href="icones/48.png">
+<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<div class="tudo">
+<header>
+  <span class="marca pixel">Planejador</span>
+  <nav aria-label="Seções" id="menu">
+    <a href="#time">Time</a><a href="#itens">Itens</a><a href="#mercado">Mercado</a><a href="#historico">Histórico</a>
+  </nav>
+  <span id="lido"></span>
+</header>
+
+<p id="carrega" class="calmo" role="status">Abrindo o seu time.</p>
+
+<main id="vazio" hidden>
+  <div class="moldura px"><div class="px cartao">
+    <h1 class="pixel">Falta o seu time</h1>
+    <p id="vazio-texto"></p>
+    <label class="botao forte">Abrir arquivo<input type="file" accept=".json,application/json" class="so-leitor arquivo"></label>
+    <button type="button" id="b-comecar">Montar à mão</button>
+    <p class="erro alerta" role="alert" hidden></p>
+  </div></div>
+</main>
+
+<main id="cheio" hidden>
+  <section id="time" aria-labelledby="t-time">
+    <div class="titulo"><h1 class="pixel" id="t-time"></h1><p id="t-soma"></p></div>
+    <div id="conta" hidden><p role="status">Fazendo as contas. Leva de 10 segundos a 1 minuto.</p><progress max="1" value="0" aria-label="Andamento da conta"></progress></div>
+    <div id="cartoes"></div>
+    <div class="titulo"><p>Mudou algo no jogo? Toque no item ou no nível para atualizar.</p><button type="button" id="b-campeao">Novo campeão</button></div>
+  </section>
+
+  <div class="dupla">
+    <section id="novo" class="px bloco" aria-labelledby="t-novo">
+      <h2 id="t-novo">Item novo: vai para quem?</h2>
+      <form id="form" autocomplete="off">
+        <label class="largo">Item<input id="f-item" list="lista-itens" required></label>
+        <datalist id="lista-itens"></datalist>
+        <label>Letra<select id="f-letra"></select></label>
+        <label>Refino<select id="f-refino"></select></label>
+        <label>Pede nível<select id="f-faixa"></select></label>
+        <label class="largo">Preço, se estiver à venda<input id="f-preco" inputmode="numeric" placeholder="Ex.: 800.000"></label>
+        <button type="submit" class="forte">Avaliar</button>
+      </form>
+      <div id="resposta" aria-live="polite"></div>
+    </section>
+
+    <section id="mercado" class="px bloco" aria-labelledby="t-mercado">
+      <div class="titulo"><h2 id="t-mercado">Mercado</h2><span id="ouro" class="calmo"></span></div>
+      <div id="anuncios"></div>
+      <details><summary>Como a compra é julgada</summary>
+        <p>O item é comparado com a melhor build que você já consegue montar. <strong>Compre</strong> aparece quando ele rende pelo menos 2%, ganha em 8 de cada 10 cenários, o campeão já pode usar, o preço está até 10% acima do normal e cada 1% de XP do time custa até 3 horas de caçada.</p>
+      </details>
+    </section>
+  </div>
+
+  <section id="itens" aria-labelledby="t-itens">
+    <div class="titulo"><h2 class="pixel" id="t-itens">Quanto cada item rende</h2><p>Fundo dourado: ganha em pelo menos 8 de cada 10 cenários.</p></div>
+    <div class="rola" tabindex="0" role="region" aria-labelledby="t-itens"><table id="tabela"></table></div>
+    <div class="botoes"><button type="button" id="b-item">Peguei um item</button><button type="button" id="mais" hidden></button></div>
+  </section>
+
+  <section id="historico" class="px bloco" aria-labelledby="t-historico">
+    <div class="titulo"><h2 id="t-historico">Histórico</h2><p>Nível de cada campeão ao longo do tempo</p></div>
+    <div id="grafico"></div>
+    <div class="rola" tabindex="0" role="region" aria-label="Caçadas"><table id="cacadas"></table></div>
+    <div class="botoes"><button type="button" id="b-cacada">Anotar caçada</button></div>
+  </section>
+
+  <section id="dados" aria-labelledby="t-dados">
+    <h2 id="t-dados">Seus dados</h2>
+    <p id="d-texto"></p>
+    <div class="botoes">
+      <button type="button" id="salvar">Salvar arquivo</button>
+      <label class="botao">Abrir arquivo<input type="file" accept=".json,application/json" class="so-leitor arquivo"></label>
+      <button type="button" id="apagar">Apagar tudo</button>
+    </div>
+    <p id="d-aviso" class="calmo" role="status" hidden></p>
+    <p class="erro alerta" role="alert" hidden></p>
+    <details><summary>Como a conta é feita</summary>
+      <p>Cada build é simulada caçando em 48 cenários: do nível de hoje até 10 níveis acima, com grupos, distâncias e ritmos diferentes. O resultado é a média de XP por hora. Diferenças menores que 2% são tratadas como empate. Uma troca só é sugerida como certa se ganhar em 8 de cada 10 cenários.</p>
+      <p>Atributos, letras, refino e efeitos vêm da wiki do jogo. O time dos seus relatórios mostra o XP de verdade, com bônus que a simulação deixa de fora. Botas ficam fora da comparação.</p>
+    </details>
+  </section>
+</main>
+</div>
+<dialog id="folha" aria-labelledby="folha-titulo"><div class="barra"><h2 id="folha-titulo"></h2><button type="button" class="fechar">Fechar</button></div><div class="miolo"></div></dialog>
+<script src="guarda.js"></script>
+<script src="pecas.js"></script>
+<script src="grafico.js"></script>
+<script src="editar.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

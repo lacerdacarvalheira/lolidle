@@ -1,0 +1,189 @@
+{
+ "formato": "legends-idle-dados",
+ "versao": 1,
+ "salvo_em": "2026-01-15T20:30:00-03:00",
+ "lido_em": "2026-01-15T20:29:00-03:00",
+ "campeoes": [
+  {
+   "nome": "Garen",
+   "nivel": 52,
+   "poder": 1512,
+   "equipados": [
+    {
+     "item": "Quebrapassos",
+     "letra": "C",
+     "refino": 0
+    },
+    {
+     "item": "Cutelo Negro",
+     "letra": "B",
+     "refino": 2
+    },
+    {
+     "item": "Sinal de Sterak",
+     "letra": "D",
+     "refino": 0
+    },
+    {
+     "item": "Força da Trindade",
+     "letra": "D",
+     "refino": 0
+    },
+    {
+     "item": "Dança da Morte",
+     "letra": "C",
+     "refino": 0
+    },
+    {
+     "item": "Couraça do Defunto",
+     "letra": "B",
+     "refino": 0
+    },
+    {
+     "item": "Grevas do Berserker",
+     "letra": "C",
+     "refino": 0
+    }
+   ],
+   "lido_em": "2026-01-15T20:29:00-03:00"
+  },
+  {
+   "nome": "Lux",
+   "nivel": 47,
+   "poder": 1390,
+   "equipados": [
+    {
+     "item": "Eco de Luden",
+     "letra": "B",
+     "refino": 0
+    },
+    {
+     "item": "Chama Sombria",
+     "letra": "D",
+     "refino": 0
+    },
+    {
+     "item": "Foco do Horizonte",
+     "letra": "C",
+     "refino": 0
+    },
+    {
+     "item": "Cajado do Vazio",
+     "letra": "D",
+     "refino": 0
+    },
+    {
+     "item": "Morellonomicon",
+     "letra": "C",
+     "refino": 0
+    },
+    {
+     "item": "Malevolência",
+     "letra": "D",
+     "refino": 3
+    },
+    {
+     "item": "Sapatos do Feiticeiro",
+     "letra": "B",
+     "refino": 0
+    }
+   ],
+   "lido_em": "2026-01-15T20:29:00-03:00"
+  }
+ ],
+ "mochila": {
+  "total": 4,
+  "espacos": 95,
+  "itens": [
+   {
+    "item": "Hidra Raivosa",
+    "letra": "C",
+    "refino": 0
+   },
+   {
+    "item": "Capuz da Morte de Rabadon",
+    "letra": "D",
+    "refino": 0,
+    "faixa": 50
+   },
+   {
+    "item": "Tocha de Chamas Negras",
+    "letra": "B",
+    "refino": 0
+   },
+   {
+    "item": "Couraça de Pano",
+    "letra": "A",
+    "refino": 0
+   }
+  ],
+  "lido_em": "2026-01-15T20:29:00-03:00"
+ },
+ "cacadas": [
+  {
+   "duracao_s": 3600,
+   "ouro": 402000,
+   "abates": 3900,
+   "campeoes": [
+    {
+     "nome": "Garen",
+     "nivel": 51,
+     "xp": 610000
+    },
+    {
+     "nome": "Lux",
+     "nivel": 46,
+     "xp": 655000
+    }
+   ],
+   "lido_em": "2026-01-15T20:05:00-03:00"
+  }
+ ],
+ "niveis": {
+  "Garen": [
+   {
+    "t": "2026-01-15T17:10:00-03:00",
+    "nivel": 48
+   },
+   {
+    "t": "2026-01-15T20:05:00-03:00",
+    "nivel": 51
+   },
+   {
+    "t": "2026-01-15T20:29:00-03:00",
+    "nivel": 52
+   }
+  ],
+  "Lux": [
+   {
+    "t": "2026-01-15T17:10:00-03:00",
+    "nivel": 42
+   },
+   {
+    "t": "2026-01-15T20:05:00-03:00",
+    "nivel": 46
+   },
+   {
+    "t": "2026-01-15T20:29:00-03:00",
+    "nivel": 47
+   }
+  ]
+ },
+ "mercado": [
+  {
+   "item": "Hidra Raivosa",
+   "letra": "A",
+   "refino": 0,
+   "faixa": 50,
+   "preco": 900000,
+   "normal": 850000,
+   "lido_em": "2026-01-15T20:12:00-03:00"
+  }
+ ],
+ "arvores": {
+  "Garen": "Moinho de Aço",
+  "Lux": "Centelha Final"
+ },
+ "ouro": 650000,
+ "nomes": {}
+}

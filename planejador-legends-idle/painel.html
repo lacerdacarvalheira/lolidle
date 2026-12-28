@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejador para Legends Idle</title>
+<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<header>
+  <h1 class="pixel">Planejador</h1>
+  <p id="estado" role="status"></p>
+</header>
+<main>
+  <section id="proximo" class="px" aria-labelledby="proximo-titulo">
+    <h2 id="proximo-titulo"></h2>
+    <p id="proximo-texto"></p>
+  </section>
+  <div id="abas" role="group" aria-label="Campeões"></div>
+  <section id="campeao" aria-live="polite"></section>
+</main>
+<footer>
+  <a class="botao forte" href="pagina.html" target="_blank" rel="noopener">Abrir a página</a>
+  <button id="salvar" type="button" disabled>Salvar arquivo</button>
+  <p id="aviso" role="status" hidden></p>
+</footer>
+<script src="guarda.js"></script>
+<script src="pecas.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
